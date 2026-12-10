@@ -102,7 +102,7 @@ The G-family exists because the model's own inputs decay: card terms change mid-
           ▼                   ▼                ▼                    ▼
    ┌─────────────┐   ┌─────────────────┐  ┌─────────────┐   ┌──────────────────┐
    │ MCP server  │   │ CLI  (`pfc`)    │  │ Next.js UI  │   │ notify           │
-   │ Claude is   │   │ sync · import · │  │ standalone, │   │ daily digest +   │
+   │ an LLM is   │   │ sync · import · │  │ standalone, │   │ daily digest +   │
    │ the primary │   │ recompute ·     │  │ mobile-first│   │ push to phone    │
    │ interface   │   │ export · backup │  │ read path   │   │ dead-man's switch│
    └──────┬──────┘   └─────────────────┘  └──────┬──────┘   └──────────────────┘
@@ -172,7 +172,7 @@ DECISIONS.md              # 30 locked decisions with rationale, two recorded rev
 | Banks | **Plaid** (`transactions`, `liabilities`, `investments`) — never `auth` | Plaid's Trial plan is the only route to Chase / Amex / Capital One OAuth without a business registration. 10 lifetime Items, so broken connections are repaired in Link update mode — re-linking burns a slot forever. |
 | Fidelity | **SimpleFIN Bridge**, hand-written client (~120 lines) | Only consumer-reachable path to Fidelity. No maintained TS client worth depending on; the protocol is small. |
 | Statements / credit reports | **`unpdf`** + deterministic parsers | Four files today and ~12 a year forever. Financial totals must reconcile exactly; an LLM that transposes a digit is worse than a parser that throws. Every parse is reproducible. |
-| AI interface | **MCP** (`@modelcontextprotocol/server` 2.x) over stdio locally, HTTP through the tunnel on the host | Claude is the product's primary interface (locked decision). Named tools with `outputSchema` and `readOnlyHint`, one per derivation — never a generic `run_sql`. |
+| AI interface | **MCP** (`@modelcontextprotocol/server` 2.x) over stdio locally, HTTP through the tunnel on the host | An LLM chat client is the product's primary interface (locked decision). Named tools with `outputSchema` and `readOnlyHint`, one per derivation — never a generic `run_sql`. |
 | Scheduling | **systemd timers** (host) / **launchd** (Mac) | Process supervision belongs to the OS. Both coalesce missed runs on wake; `node-cron` silently skips them. |
 | Access | **Cloudflare Tunnel + Access**, `jose` at origin | Zero open ports. The app authenticates the *person* by verifying the Access JWT, not the path. No self-written auth, ever. |
 | Web UI | **Next.js 16** standalone, React 19, CSS Modules | Self-hosted on the same VM, binds loopback only, holds no credential. Read path only — the privileged half of "refresh" is a systemd `.path` unit watching a sentinel file. |
@@ -227,7 +227,7 @@ This is the part I spent the most time getting right, because the failure mode i
 - Three Plaid Production Items and one SimpleFIN connection syncing daily on the host; frozen projection snapshot #1 is in the production ledger with the monthly timer live.
 - Web UI live behind Cloudflare Access; push alerts and both dead-man's switches (sync and web) firing.
 - As of 8 Oct 2026: 1,567 commits since 6 Aug 2026 · 43 migrations · 327 test files · 3,229 unit tests, plus Playwright checks across four viewports.
-- Since these docs were first written: "which card" answers by merchant; a guard test reads every screen for machine vocabulary; a read-only MCP server for claude.ai verifies the Cloudflare Access token at the origin and refuses to start ungated; a card's product change keeps its account id.
+- Since these docs were first written: "which card" answers by merchant; a guard test reads every screen for machine vocabulary; a read-only remote MCP server for a hosted chat client verifies the Cloudflare Access token at the origin and refuses to start ungated; a card's product change keeps its account id.
 - Deferred, not cancelled: monthly points reconciliation against hand-typed balances. Its payoff needs the merchant map to converge, which needs a year of my own spend flowing through it.
 
 ## What's in the private repo
