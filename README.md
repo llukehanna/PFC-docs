@@ -1,6 +1,6 @@
 # PFC — Personal Finance Coach (public engineering docs)
 
-> This repo contains the **public documentation** for PFC, a single-user personal-finance system I run against my own accounts. The source is kept in a private repo with **no git remote at all** — it tracks the seed data (real balances, credit limits, card open dates, tradeline detail), and the only defensible way to version that is a written policy that it never leaves the machine. The goal here is the same as for [BT-docs](https://github.com/llukehanna/BT-docs): describe the engineering — architecture, data model, decision engine, safety, stack — with enough detail that it's verifiable as a real system, without publishing the financial state it holds.
+> This repo contains the **public documentation** for PFC, a single-user personal-finance system I run against my own accounts. The source is private. The goal here is the same as for [BT-docs](https://github.com/llukehanna/BT-docs): describe the engineering — architecture, data model, decision engine, safety, stack — with enough detail that it's verifiable as a real system, without publishing the financial state it holds.
 
 ## What it does
 
@@ -195,7 +195,6 @@ DECISIONS.md              # 30 locked decisions with rationale, two recorded rev
 | `node-cron` / `crontab` | Both skip runs while the machine sleeps — the exact scenario. |
 | Postgres / Docker, libSQL / Turso, Vercel | Each puts financial history in someone else's account or adds a daemon to a laptop. Local SQLite; Drizzle makes the dialect swap cheap if it's ever needed. |
 | `keytar` | Archived. `security(1)` or `@napi-rs/keyring`. |
-| A git remote | The repo tracks the seed. See the top of this file. |
 
 ## Safety
 
