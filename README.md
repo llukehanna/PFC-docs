@@ -1,6 +1,10 @@
-# PFC — Personal Finance Coach (public engineering docs)
+# Personal Finance Coach
 
-> This repo contains the **public documentation** for PFC, a single-user personal-finance system I run against my own accounts. The source is private. The goal here is the same as for [BT-docs](https://github.com/llukehanna/BT-docs): describe the engineering — architecture, data model, decision engine, safety, stack — with enough detail that it's verifiable as a real system, without publishing the financial state it holds.
+> **Source is private.** This repository documents PFC, a single-user personal-finance system: how it is built and how it decides. The code itself is not published, and the app is private to one person, so there is no public demo · Write-up at [lukehanna.com](https://lukehanna.com/work/pfc).
+
+![PFC’s Today screen, recreated with invented accounts and amounts](.github/screenshot.webp)
+
+I run it against my own accounts. The goal here is to describe the engineering — architecture, data model, decision engine, safety, stack — with enough detail that it's verifiable as a real system, without publishing the financial state it holds.
 
 ## What it does
 
@@ -134,7 +138,7 @@ Every MCP tool call is appended as a scrubbed JSONL line (args scrubbed, outcome
 ## Repo layout (private)
 
 ```
-src/                      # ~71K LOC TypeScript, 231 files — runs directly under Node 24, no build step
+src/                      # TypeScript — runs directly under Node 24, no build step
   db/schema/              # Drizzle schema: raw · derived · seed · merchant · assumption · proposal · rules · tax · system
   domain/                 # money (integer cents), civil dates, observed values, card/earn-rule/merchant facts
   ingest/                 # issuer statement parsers, Equifax + Experian, Fidelity positions, provenance, reconcile
@@ -153,9 +157,9 @@ src/                      # ~71K LOC TypeScript, 231 files — runs directly und
   cli/commands/           # the `pfc` operator CLI (commander)
 web/app/                  # Next.js 16 standalone UI — money · plan · spending · card/[id] · account/[id] · forward · which · ask · system
 seed/                     # 15 CSVs — cards, earn rules, benefits, SUBs, allocation, credit file, tax parameters
-drizzle/                  # 37 reviewed .sql migrations (triggers and views via --custom)
+drizzle/                  # 43 reviewed .sql migrations (triggers and views via --custom)
 deploy/systemd/           # 13 units: mcp · sync · offsite · project-snapshot · web · recompute · path triggers · probe
-tests/                    # 285 test files, ~104K LOC — node:test + Playwright across four viewports
+tests/                    # node:test + Playwright across four viewports
 .planning/                # 14 phases + 31 backlog items of discuss → plan → execute → verify, with verification reports
 DECISIONS.md              # 30 locked decisions with rationale, two recorded reversals, and every amendment dated
 ```
@@ -231,10 +235,10 @@ This is the part I spent the most time getting right, because the failure mode i
 
 ## What's in the private repo
 
-Full source (~84K LOC TypeScript across app and UI, ~104K LOC of tests), the seed tables with real figures, the statement and credit-report corpus, calibrated assumption ranges, and the complete `.planning/` trail — 14 phases and 31 backlog items of discuss → plan → execute → verify, each with its verification report.
+Full source and tests, the seed tables with real figures, the statement and credit-report corpus, calibrated assumption ranges, and the complete `.planning/` trail — 14 phases and 31 backlog items of discuss → plan → execute → verify, each with its verification report.
 
 Happy to walk through it on request.
 
 ---
 
-**Author:** [Luke Hanna](https://github.com/llukehanna) · [lllukehanna@gmail.com](mailto:lllukehanna@gmail.com) · Los Angeles
+**Author:** [Luke Hanna](https://github.com/llukehanna) · [luke@zhannas.com](mailto:luke@zhannas.com) · Los Angeles
